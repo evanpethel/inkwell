@@ -34,7 +34,10 @@ test("a user who registers can then log in with the same credentials (US-01, US-
     // Assert: login succeeds and returns the account that was just created
     expect(loginRes.status).toBe(200);
     expect(loginRes.body.user.id).toBe(registerRes.body.user.id);
-    expect(loginRes.body.user.email).toBe("alice@example.com");
+    expect(loginRes.body.user).toEqual({
+        id: registerRes.body.user.id,
+        displayName: "Alice",
+    });
     expect(loginRes.body.user).not.toHaveProperty("passwordHash");
     expect(typeof loginRes.body.accessToken).toBe("string");
     expect(typeof loginRes.body.refreshToken).toBe("string");
